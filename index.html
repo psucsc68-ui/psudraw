@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Minimalist Hand Draw - วาดรูปด้วยมือแบบเรียบง่าย">
+    <title>Hand Draw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-hand">✋</div>
+            <h1>HandDraw</h1>
+            <div class="loading-bar">
+                <div class="loading-bar-fill" id="loading-bar-fill"></div>
+            </div>
+            <p class="loading-status" id="loading-status">กำลังเตรียม AI...</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+        <!-- Canvas Area -->
+        <main id="canvas-area">
+            <!-- Stickers -->
+            <div class="sticker sticker-1" style="--rot: -15deg">✨</div>
+            <div class="sticker sticker-2" style="--rot: 10deg">🌸</div>
+            <div class="sticker sticker-3" style="--rot: -25deg">🎀</div>
+            <div class="sticker sticker-4" style="--rot: 15deg">🐰</div>
+            <div class="sticker sticker-5" style="--rot: -10deg">🍓</div>
+
+            <video id="camera-feed" autoplay playsinline></video>
+            <div id="frame-overlay" class="none"></div>
+            <canvas id="drawing-canvas"></canvas>
+            <canvas id="cursor-canvas"></canvas>
+            
+            <!-- Hand indicator -->
+            <div id="hand-indicator" class="hidden">
+                <div class="hand-cursor" id="hand-cursor"></div>
+            </div>
+
+            <!-- Gesture hint -->
+            <div id="gesture-hint" class="hidden">
+                <div class="gesture-hint-content">
+                    <span>👆 นิ้วชี้</span> หรือ <span>🤏 หนีบ</span> เพื่อวาดรูป
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside id="toolbar">
+            <div class="app-brand">
+                <h1>HandDraw</h1>
+                <div class="brand-sticker">🎀</div>
+            </div>
+            <div class="status-indicator" id="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text" id="status-text">เชื่อมต่อกล้อง...</span>
+            </div>
+
+            <div class="tool-section">
+                <div class="section-title">เครื่องมือ</div>
+                <div class="tool-grid">
+                    <button class="tool-btn active" data-tool="brush" id="tool-brush">พู่กัน</button>
+                    <button class="tool-btn" data-tool="pen" id="tool-pen">ปากกา</button>
+                    <button class="tool-btn" data-tool="pencil" id="tool-pencil">ดินสอ</button>
+                    <button class="tool-btn" data-tool="crayon" id="tool-crayon">สีเทียน</button>
+                    <button class="tool-btn" data-tool="eraser" id="tool-eraser">ยางลบ</button>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <div class="section-title">กรอบรูป (Frame)</div>
+                <div class="mode-buttons">
+                    <button class="mode-btn active frame-btn" data-frame="none">ไม่มี</button>
+                    <button class="mode-btn frame-btn" data-frame="polaroid">โพลารอยด์</button>
+                    <button class="mode-btn frame-btn" data-frame="film">ฟิล์ม</button>
+                    <button class="mode-btn frame-btn" data-frame="pastel">พาสเทล</button>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <div class="section-title">ขนาด</div>
+                <div class="size-slider-wrap">
+                    <input type="range" id="brush-size" min="1" max="50" value="8" class="size-slider">
+                    <div class="size-preview-wrap">
+                        <div class="size-preview" id="size-preview"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <div class="section-title">ความทึบ</div>
+                <input type="range" id="brush-opacity" min="5" max="100" value="100" class="size-slider">
+            </div>
+
+            <div class="tool-section">
+                <div class="section-title">สี</div>
+                <div class="color-grid" id="color-grid"></div>
+                <div class="custom-color-wrap">
+                    <input type="color" id="custom-color" value="#000000" class="custom-color-input">
+                    <label for="custom-color" class="custom-color-label">เลือกสีเอง</label>
+                </div>
+            </div>
+
+            <div class="tool-section">
+                <div class="section-title">โหมดวาด</div>
+                <div class="mode-buttons">
+                    <button class="mode-btn" data-mode="finger" id="mode-finger">👆 นิ้วชี้</button>
+                    <button class="mode-btn active" data-mode="pinch" id="mode-pinch">🤏 หนีบ</button>
+                </div>
+            </div>
+
+            <div class="action-grid">
+                <button class="action-btn" id="btn-undo">ย้อนกลับ</button>
+                <button class="action-btn" id="btn-redo">ทำซ้ำ</button>
+                <button class="action-btn danger" id="btn-clear">ลบกระดาน</button>
+                <button class="action-btn" id="btn-toggle-camera">ซ่อนกล้อง</button>
+                <button class="action-btn primary" id="btn-save">บันทึกรูป</button>
+            </div>
+        </aside>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
